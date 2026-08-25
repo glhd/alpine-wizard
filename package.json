@@ -1,6 +1,6 @@
 {
   "name": "@glhd/alpine-wizard",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "Multi-step wizard helpers for Alpine.js",
   "main": "dist/wizard.cjs.js",
   "module": "dist/wizard.esm.js",
@@ -34,9 +34,15 @@
     "brotli-size": "^4.0.0",
     "cypress": "^10.1.0",
     "esbuild": "^0.14.43",
-    "gzip-size": "^7.0.0"
-  },
-  "dependencies": {
+    "gzip-size": "^7.0.0",
     "validatorjs": "^3.22.1"
+  },
+  "peerDependencies": {
+    "validatorjs": "^3.11.0"
+  },
+  "peerDependenciesMeta": {
+    "validatorjs": {
+      "optional": true
+    }
   }
 }

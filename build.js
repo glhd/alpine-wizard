@@ -67,7 +67,6 @@ build({
 	outfile: `dist/wizard.esm.js`,
 	bundle: true,
 	platform: 'neutral',
-	external: ['validatorjs'],
 	mainFields: ['module', 'main'],
 }).then(async ({ options }) => {
 	console.log(`✅ ${ options.outfile }`);
@@ -80,7 +79,6 @@ build({
 	bundle: true,
 	target: ['node10.4'],
 	platform: 'node',
-	external: ['validatorjs'],
 }).then(async ({ options }) => {
 	console.log(`✅ ${ options.outfile }`);
 });

@@ -17,7 +17,7 @@ allow you to quickly build multi-step wizards using Alpine.js (only 1.1 kB gzipp
 
 ### via cdn
 ```html
-<script defer src="https://unpkg.com/@glhd/alpine-wizard@1/dist/wizard.cdn.min.js"></script>
+<script defer src="https://unpkg.com/@glhd/alpine-wizard@2/dist/wizard.cdn.min.js"></script>
 <script defer src="https://unpkg.com/alpinejs@3/dist/cdn.min.js"></script>
 ```
 
@@ -88,14 +88,32 @@ yarn add @glhd/alpine-wizard
 ## Validation Rules
 
 The wizard also supports Laravel-style validation rules via the [`validatorjs`](https://github.com/mikeerickson/validatorjs)
-package. If you're using the CDN version of the script, be sure to add the Validator package to the page before the
-wizard plugin (if you're installing via npm or yarn this functionality is available by default):
+package. It's an optional peer dependency, so install it yourself if you want to use rules:
+
+```shell
+npm install validatorjs
+```
+
+Then hand it to the wizard before registering the plugin:
+
+```js
+import Alpine from 'alpinejs';
+import wizard from '@glhd/alpine-wizard';
+import Validator from 'validatorjs';
+
+wizard.setValidator(Validator);
+
+Alpine.plugin(wizard);
+```
+
+If you're using the CDN version of the script, add the Validator package to the page before the wizard
+plugin and it will be picked up for you:
 
 ```html
 <script defer src="https://unpkg.com/validatorjs@3/src/validator.js"></script>
 ```
 
-This plugin allows you to add a `.rules` modifier to steps:
+Once a validator is registered you can add a `.rules` modifier to steps:
 
 ```html
 <div x-wizard:step.rules="{ age: 'required|numeric|min:1|max:120' }">

@@ -5,6 +5,21 @@ format. This project adheres to [Semantic Versioning](https://semver.org/spec/v2
 
 ## [Unreleased]
 
+## [2.0.0]
+
+### Changed
+
+- **Breaking:** `validatorjs` is now an optional peer dependency rather than a direct dependency, and
+  the ESM/CommonJS builds no longer register it for you. If you use the `.rules` modifier, install
+  `validatorjs` yourself and call `wizard.setValidator(Validator)` before `Alpine.plugin(wizard)`.
+  The CDN build is unaffected — it still picks up `window.Validator` automatically.
+
+  As a direct dependency, `validatorjs` was resolved against this package's own version range, so
+  consumers pinning a different 3.x release ended up with a second copy nested under the wizard.
+  A peer dependency always uses the consumer's copy.
+
+- Bundles no longer include `validatorjs` for consumers who don't use the `.rules` modifier.
+
 ## [1.2.0]
 
 ### Added
@@ -23,6 +38,7 @@ format. This project adheres to [Semantic Versioning](https://semver.org/spec/v2
 Initial release
 
 [Unreleased]: https://github.com/glhd/alpine-wizard
+[2.0.0]: https://www.npmjs.com/package/@glhd/alpine-wizard/v/2.0.0
 [1.2.0]: https://www.npmjs.com/package/@glhd/alpine-wizard/v/1.2.0
 [1.1.0]: https://www.npmjs.com/package/@glhd/alpine-wizard/v/1.1.0
 [1.0.0]: https://www.npmjs.com/package/@glhd/alpine-wizard/v/1.0.0
